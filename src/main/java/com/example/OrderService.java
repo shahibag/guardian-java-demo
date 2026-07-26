@@ -1,7 +1,6 @@
 package com.example;
 
 import java.util.List;
-import org.springframework.scheduling.annotation.Scheduled;
 
 public class OrderService {
 
@@ -22,15 +21,6 @@ public class OrderService {
 
     public void saveOrder(OrderEntity order) {
         repository.save(order);
-    }
-
-    @Scheduled(fixedDelay = 5000)
-    public void retryUnprocessedOrders() {
-        List<OrderEntity> unprocessed = findUnprocessedOrders();
-        for (OrderEntity order : unprocessed) {
-            order.setStatus("processed");
-            repository.save(order);
-        }
     }
 }
 
