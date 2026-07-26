@@ -12,4 +12,8 @@ public class OrderController {
         OrderEntity entity = service.getOrder(id);
         return new OrderResponse(entity.getId(), entity.getStatus(), entity.getCustomerName());
     }
+
+    public String getStatus(String id) {
+        return service.getOrder(id).getStatus();
+    }
 }
