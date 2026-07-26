@@ -8,8 +8,7 @@ public class OrderController {
         this.service = service;
     }
 
-    public OrderResponse getOrder(String id) {
-        OrderEntity entity = service.getOrder(id);
-        return new OrderResponse(entity.getId(), entity.getStatus(), entity.getCustomerName());
+    public OrderEntity getOrder(String id) {
+        return service.getOrder(id);
     }
 }
