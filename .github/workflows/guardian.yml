@@ -12,7 +12,7 @@ jobs:
   assess:
     runs-on: ubuntu-latest
     steps:
-      - uses: shahibag/architecture-invariant-guardian@v0.1
+      - uses: shahibag/architecture-invariant-guardian@v0.1.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           llm-api-key: ${{ secrets.DEEPSEEK_API_KEY }}
