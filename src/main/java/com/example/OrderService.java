@@ -22,6 +22,21 @@ public class OrderService {
     public void saveOrder(OrderEntity order) {
         repository.save(order);
     }
+
+    public void retryUnprocessedOrders() {
+        while (!findUnprocessedOrders().isEmpty()) {
+            for (OrderEntity order : findUnprocessedOrders()) {
+                order.setStatus("retrying");
+                repository.save(order);
+            }
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
+    }
 }
 
 interface OrderRepository {
