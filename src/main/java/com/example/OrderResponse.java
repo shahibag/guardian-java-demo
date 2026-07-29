@@ -21,3 +21,7 @@ public class OrderResponse {
     public String getCustomerName() { return customerName; }
     public void setCustomerName(String customerName) { this.customerName = customerName; }
 }
+
+    public String summary() {
+        return id + ":" + status;
+    }
