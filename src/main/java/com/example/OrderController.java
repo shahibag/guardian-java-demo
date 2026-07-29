@@ -1,5 +1,10 @@
 package com.example;
 
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
 public class OrderController {
 
     private final OrderService service;
@@ -8,7 +13,8 @@ public class OrderController {
         this.service = service;
     }
 
-    public OrderResponse getOrder(String id) {
+    @GetMapping("/orders/{id}")
+    public OrderResponse getOrder(@PathVariable String id) {
         OrderEntity entity = service.getOrder(id);
         return new OrderResponse(entity.getId(), entity.getStatus(), entity.getCustomerName());
     }

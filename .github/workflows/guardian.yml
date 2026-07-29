@@ -12,9 +12,14 @@ jobs:
   assess:
     runs-on: ubuntu-latest
     steps:
-      - uses: shahibag/architecture-invariant-guardian@v0.1.0
+      - uses: shahibag/architecture-invariant-guardian@c878e6d7995add8b726b0b2a3bedd2ea03a40e0d
+        id: guardian
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          llm-api-key: ${{ secrets.DEEPSEEK_API_KEY }}
-          llm-base-url: https://api.deepseek.com
-          model: deepseek-v4-flash
+          invariant-path: .guardian/invariants
+      - name: Record Action outputs
+        run: |
+          echo "assessment-status=${{ steps.guardian.outputs.assessment-status }}"
+          echo "confirmed-count=${{ steps.guardian.outputs.confirmed-count }}"
+          echo "candidate-count=${{ steps.guardian.outputs.candidate-count }}"
+          echo "coverage-complete=${{ steps.guardian.outputs.coverage-complete }}"
