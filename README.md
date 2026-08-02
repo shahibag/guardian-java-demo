@@ -35,9 +35,9 @@ The `.guardian/invariants/` directory owns the policy:
 
 | Scenario | PR | Expected result |
 | --- | --- | --- |
-| Clean DTO boundary | [#4](https://github.com/shahibag/guardian-java-demo/pull/4) | Complete clean assessment |
-| Nested generic domain leak | *fresh PR after v0.2.0* | Domain-leak candidate |
-| Temporary monitoring | [#6](https://github.com/shahibag/guardian-java-demo/pull/6) | Monitoring candidate or fail-closed if provider unavailable |
+| Clean DTO boundary | [#13](https://github.com/shahibag/guardian-java-demo/pull/13) | Complete clean assessment |
+| Nested generic domain leak | [#14](https://github.com/shahibag/guardian-java-demo/pull/14) | Domain-leak candidate |
+| Temporary monitoring | [#12](https://github.com/shahibag/guardian-java-demo/pull/12) | Monitoring candidate |
 | Unsupported invariant | [#9](https://github.com/shahibag/guardian-java-demo/pull/9) | Assessment incomplete |
 
 ## Expected outcomes
