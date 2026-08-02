@@ -1,18 +1,69 @@
 # guardian-java-demo
 
-A minimal Java service used for end-to-end testing of the [Invariant Guardian](https://github.com/shahibag/architecture-invariant-guardian) GitHub Action.
+A minimal Java/Spring demonstration fixture for the [Invariant Guardian](https://github.com/shahibag/architecture-invariant-guardian) GitHub Action.
 
-## Structure
+**This is not a production application.** It exists only to exercise Invariant Guardian on realistic Java/Spring pull requests without executing contributor code.
 
-- `src/main/java/com/example/` — minimal Spring/JPA service with controller, entity, and DTO.
-- `.guardian/invariants/` — repository-owned architecture invariants that the Action evaluates.
+## What it demonstrates
 
-## Invariants
+- Repository-owned architecture invariants declared in Markdown.
+- Deterministic Java AST analysis that produces evidence-cited candidates.
+- Constrained LLM judgment that confirms or rejects those candidates.
+- Fail-closed behavior when the provider is unavailable or an invariant is unsupported.
+- Idempotent, bot-owned PR comments that update after remediation.
 
-See `.guardian/invariants/` for the enforced rules:
-- `no-temporary-monitoring` — no scheduled/retry workarounds masking root-cause fixes
-- `no-domain-leak` — public boundaries must not expose persistence entities
+## Source structure
 
-## Usage
+```text
+src/main/java/com/example/
+├── OrderController.java   # public Spring boundary
+├── OrderService.java      # service layer
+├── OrderEntity.java       # JPA persistence entity
+└── OrderResponse.java     # public DTO
+```
 
-The Invariant Guardian workflow runs on every pull request. See `.github/workflows/guardian.yml`.
+## Supported invariants
+
+The `.guardian/invariants/` directory owns the policy:
+
+| Invariant | Intent |
+| --- | --- |
+| `no-domain-leak` | Public boundaries must not expose persistence entities or internal aggregates. |
+| `no-temporary-monitoring` | Scheduled/retry/polling workarounds must not mask root-cause fixes. |
+
+## Canonical scenario PRs
+
+| Scenario | PR | Expected result |
+| --- | --- | --- |
+| Clean DTO boundary | [#4](https://github.com/shahibag/guardian-java-demo/pull/4) | Complete clean assessment |
+| Nested generic domain leak | *fresh PR after v0.2.0* | Domain-leak candidate |
+| Temporary monitoring | [#6](https://github.com/shahibag/guardian-java-demo/pull/6) | Monitoring candidate or fail-closed if provider unavailable |
+| Unsupported invariant | [#9](https://github.com/shahibag/guardian-java-demo/pull/9) | Assessment incomplete |
+
+## Expected outcomes
+
+- **Clean change:** the bot comment reports no confirmed violations.
+- **Violation:** the bot comment cites the file, line, and evidence for the confirmed invariant breach.
+- **Unsupported/duplicate invariant:** the bot comment reports `assessment_incomplete` and explains why.
+- **Provider unavailable:** deterministic candidates are still reported, but the assessment is incomplete rather than clean.
+- **Remediation:** pushing a fix updates the existing bot comment instead of creating a duplicate.
+
+## Comment lifecycle testing
+
+The demo repository intentionally contains branches with bad architecture so that opening a PR produces a violation comment. A follow-up commit that remediates the issue updates the same comment to the clean state. This verifies idempotency and safe mutation ownership.
+
+## Workflow
+
+See [`.github/workflows/guardian.yml`](.github/workflows/guardian.yml). It pins Invariant Guardian to the immutable `v0.2.0` release and passes only the permissions it needs:
+
+```yaml
+permissions:
+  contents: read
+  pull-requests: write
+```
+
+Confirmed decisions require a configured LLM provider key as a repository secret.
+
+## Related repository
+
+- [architecture-invariant-guardian](https://github.com/shahibag/architecture-invariant-guardian) — the Action, case study, and evaluation report.
