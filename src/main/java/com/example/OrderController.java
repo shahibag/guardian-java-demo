@@ -1,5 +1,7 @@
 package com.example;
 
+import java.util.List;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,5 +19,10 @@ public class OrderController {
     public OrderResponse getOrder(@PathVariable String id) {
         OrderEntity entity = service.getOrder(id);
         return new OrderResponse(entity.getId(), entity.getStatus(), entity.getCustomerName());
+    }
+
+    @GetMapping("/orders")
+    public ResponseEntity<List<OrderEntity>> listOrders() {
+        return ResponseEntity.ok(service.findUnprocessedOrders());
     }
 }
